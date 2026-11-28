@@ -383,18 +383,74 @@ button.b:disabled { opacity: 0.5; cursor: not-allowed; transform: none !importan
 .msg.er { color: var(--bad); background: color-mix(in srgb, var(--bad) 10%, transparent); }
 
 /* ============================================================
-   CARTES DE STYLE
+   AIDE À LA DÉCISION (picks)
    ============================================================ */
-.g-card { display: flex; flex-direction: column; gap: 10px; }
-.g-card .g-desc { font-size: 13px; color: var(--mut); margin-bottom: 10px; line-height: 1.5; }
-.g-card .g-name { font-size: 22px; font-weight: 800; display: flex; justify-content: space-between; align-items: baseline; letter-spacing: -0.5px; }
-.g-card .g-name span:last-child { font-size: 32px; color: var(--c); }
-.g-card .g-sub { font-size: 14px; color: var(--mut); font-weight: 500; }
-.g-card .g-stats { font-size: 14px; line-height: 1.7; margin-top: 4px; font-variant-numeric: tabular-nums; }
-.g-card .g-bar { display: flex; height: 12px; border-radius: 6px; overflow: hidden; margin: 12px 0 8px; box-shadow: var(--shadow-sm); }
-.g-card .g-bar i { display: block; height: 100%; }
-.g-card .g-legend { font-size: 12px; color: var(--mut); display: flex; justify-content: space-between; font-weight: 500; }
-.g-card .g-next { font-size: 13px; color: var(--mut); margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--bd); line-height: 1.5; }
+.hlp { color: var(--mut); font-size: 13.5px; line-height: 1.5; margin: -6px 0 16px; }
+.hlp b { color: var(--tx); }
+.dec { padding: 20px; }
+.dec:hover { transform: none; }
+.seg { display: flex; flex-wrap: wrap; gap: 4px; padding: 4px; width: fit-content; max-width: 100%;
+  background: var(--hl); border: 1px solid var(--bd); border-radius: 999px; }
+.seg button { font: inherit; font-size: 14px; font-weight: 600; padding: 8px 16px; border: 0; border-radius: 999px;
+  background: transparent; color: var(--mut); cursor: pointer; transition: all 0.15s; }
+.seg button:hover { color: var(--tx); }
+.seg button.on { background: var(--card); color: var(--tx); box-shadow: var(--shadow-md); }
+.dec-desc { margin: 14px 0 12px; font-size: 14px; color: var(--mut); line-height: 1.5; }
+.dec-desc b { color: var(--tx); }
+.dr { display: grid; align-items: center; gap: 12px; padding: 10px 12px; border-radius: var(--radius-sm);
+  grid-template-columns: 28px minmax(150px, 1.2fr) minmax(150px, 1.8fr) 64px 84px 88px; cursor: pointer; transition: background 0.15s; }
+.dr:hover { background: var(--hl); }
+.dr.top { background: color-mix(in srgb, var(--P0) 9%, transparent); }
+.dr.dh { cursor: default; font-size: 12px; font-weight: 600; color: var(--mut); padding-top: 4px; padding-bottom: 4px; }
+.dr.dh:hover { background: transparent; }
+.dr .r { text-align: right; }
+.dr .num { font-variant-numeric: tabular-nums; font-size: 14px; }
+.rk { width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; font-size: 13px; font-weight: 700;
+  background: var(--hl); color: var(--mut); }
+.dr.top .rk { background: var(--P0); color: #fff; }
+.c-id { min-width: 0; }
+.dr-name { font-weight: 700; font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.dr-sub { font-size: 12px; color: var(--mut); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sub-trd { display: none; }
+.rb { position: relative; height: 10px; border-radius: 5px; background: color-mix(in srgb, var(--mut) 18%, transparent); }
+.rb .fill { position: absolute; top: 0; bottom: 0; border-radius: 5px; background: color-mix(in srgb, var(--P1) 60%, transparent); }
+.rb .med { position: absolute; top: -3px; bottom: -3px; width: 2px; margin-left: -1px; border-radius: 1px; background: var(--tx); }
+.rb .frm { position: absolute; top: 50%; width: 12px; height: 12px; margin: -6px 0 0 -6px; border-radius: 50%;
+  background: var(--P0); border: 2px solid var(--card); box-shadow: var(--shadow-sm); }
+.c-main { text-align: right; font-size: 20px; font-weight: 800; letter-spacing: -0.3px; font-variant-numeric: tabular-nums; }
+.dh .c-main { font-size: 12px; font-weight: 700; letter-spacing: 0; color: var(--tx); }
+.t-up { color: var(--ok); font-weight: 600; } .t-dn { color: var(--bad); font-weight: 600; } .t-eq { color: var(--mut); font-weight: 600; }
+.dec-leg { display: flex; flex-wrap: wrap; gap: 6px 20px; margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--bd);
+  font-size: 12px; color: var(--mut); }
+.dec-leg i { display: inline-block; vertical-align: middle; margin-right: 6px; }
+.lg-range { width: 18px; height: 8px; border-radius: 4px; background: color-mix(in srgb, var(--P1) 60%, transparent); }
+.lg-med { width: 2px; height: 12px; background: var(--tx); }
+.lg-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--P0); }
+.dec-empty { padding: 28px 12px; text-align: center; color: var(--mut); }
+@media (max-width: 900px) {
+  .dr { grid-template-columns: 28px minmax(130px, 1.2fr) minmax(120px, 1.6fr) 74px 88px; }
+  .dr .c-sea { display: none; }
+}
+@media (max-width: 640px) {
+  .seg { border-radius: var(--radius-sm); width: 100%; }
+  .seg button { flex: 1 1 calc(50% - 4px); padding: 8px 10px; }
+  .dr { grid-template-columns: 28px 1fr auto; grid-template-areas: "rk id main" ". bar bar"; row-gap: 8px; }
+  .dr.dh { display: none; }
+  .dr .c-rk { grid-area: rk; } .dr .c-id { grid-area: id; } .dr .c-main { grid-area: main; }
+  .dr .c-bar { grid-area: bar; } .dr .c-sea, .dr .c-trd { display: none; }
+  .sub-trd { display: inline; }
+}
+
+/* ============================================================
+   RISQUE ET RÔLE : grille 2 × 2, jamais de case vide
+   ============================================================ */
+.grid2 { display: grid; gap: 20px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.grid2 .card p.n { min-height: 3.6em; }
+.cv.mid { height: 380px; }
+@media (max-width: 820px) {
+  .grid2 { grid-template-columns: minmax(0, 1fr); }
+  .grid2 .card p.n { min-height: 0; }
+}
 </style>
 </head>
 <body>
@@ -406,10 +462,9 @@ button.b:disabled { opacity: 0.5; cursor: not-allowed; transform: none !importan
 
   <h2 class="sec">Bilan de la saison</h2><div class="grid" id="kp"></div>
 
-  <h2 class="sec">Meilleurs picks disponibles par style</h2>
+  <h2 class="sec">Meilleurs picks disponibles</h2>
   <p class="hlp" id="galn"></p>
-  <div class="grid" id="gal"></div>
-  <div class="grid" id="gal-styles" style="margin-top:20px"></div>
+  <div class="card dec" id="gal"></div>
 
   <h2 class="sec">Évolution</h2>
   <p class="hlp" style="margin-top:-8px;margin-bottom:16px">💡 <b>Astuce :</b> Molette pour zoomer, cliquez-glissez pour vous déplacer, cliquez sur une ligne pour filtrer sur ce profil.</p>
@@ -493,12 +548,12 @@ button.b:disabled { opacity: 0.5; cursor: not-allowed; transform: none !importan
   </div>
 
   <h2 class="sec">Risque et rôle des joueurs</h2>
-  <p class="hlp">Chaque point est un joueur éligible (≥ 3 matchs, ≥ 15 min). Molette pour zoomer, clic pour rechercher un joueur.</p>
-  <div class="grid" style="margin-top:16px">
-    <div class="card"><h3>Fourchette de score</h3><p class="n">Barre = P20 à P80 (60 % des matchs), trait = médiane, point = moyenne des 5 derniers.</p><div class="cv tall"><canvas id="c7"></canvas></div></div>
-    <div class="card"><h3>Sécurité et ambition</h3><p class="n">En haut à droite : presque toujours au-dessus de 25 et capable de dépasser 35.</p><div class="cv tall"><canvas id="c8"></canvas></div></div>
-    <div class="card"><h3>Rendement par minute</h3><p class="n">En haut : produit beaucoup par minute. À droite : joue beaucoup. Les deux : valeur sûre.</p><div class="cv tall"><canvas id="c9"></canvas></div></div>
-    <div class="card"><h3>Stabilité et volume</h3><p class="n">À droite : volume de points élevé. En bas : peu de variations (score fiable).</p><div class="cv tall"><canvas id="c10"></canvas></div></div>
+  <p class="hlp">Chaque point est un joueur (≥ 3 matchs, ≥ 15 min de jeu) : bleu = disponible, gris = indisponible. Molette pour zoomer, clic pour le retrouver dans le tableau.</p>
+  <div class="grid2">
+    <div class="card"><h3>Fourchette de score</h3><p class="n">Barre = 60 % des matchs (P20 → P80), trait = médiane, point orange = forme sur 5 matchs. Les 15 meilleurs disponibles.</p><div class="cv mid"><canvas id="c7"></canvas></div></div>
+    <div class="card"><h3>Sécurité et ambition</h3><p class="n">En haut à droite : presque toujours au-dessus de 25 et capable de dépasser 35.</p><div class="cv mid"><canvas id="c8"></canvas></div></div>
+    <div class="card"><h3>Rôle et rendement</h3><p class="n">En haut : produit beaucoup par minute. À droite : joue beaucoup. Les deux : valeur sûre.</p><div class="cv mid"><canvas id="c9"></canvas></div></div>
+    <div class="card"><h3>Forme du moment</h3><p class="n">En haut : joue au-dessus de sa moyenne ces derniers matchs. À droite : gros score de base. La ligne marque la forme « normale ».</p><div class="cv mid"><canvas id="c10"></canvas></div></div>
   </div>
 
   <h2 class="sec">Tableau des joueurs</h2>
@@ -624,7 +679,10 @@ async function chargerDonnees() {
     }
 
     ALL0 = data.ALL0 || computeAggregates(BOX);
-    ALL0.forEach(x => { if (typeof x.isActive !== 'boolean') x.isActive = true; });
+    ALL0.forEach(x => {
+      if (typeof x.isActive !== 'boolean') x.isActive = true;
+      if (typeof x.fm !== 'number') x.fm = +((x.m5 || 0) - (x.s || 0)).toFixed(1);
+    });
 
     PL = [];
     for (const [profil, picks] of Object.entries(SEED)) {
@@ -746,6 +804,7 @@ function computeAggregates(box) {
       j: info.displayName, t: team, p: pos,
       g: n, mn: +mnAvg.toFixed(1), m5: +m5.toFixed(1),
       s: +avg.toFixed(1), sd: +sd.toFixed(1),
+      fm: +(m5 - avg).toFixed(1),
       p20: +p20.toFixed(1), p50: +p50.toFixed(1), p80: +p80.toFixed(1),
       u25, u35, tpm: +(avg/Math.max(1,mnAvg)).toFixed(2),
       rb: +avgReb.toFixed(1),
@@ -917,85 +976,98 @@ function renderKPI(filtre) {
   });
 }
 
+/* ---------- Aide à la décision : une seule liste, 4 façons de choisir ---------- */
+let pickMode = 'eq';
+const PICK_MODES = {
+  eq:   { emoji: '⚖️', label: 'Équilibré', metric: 'Attendu',
+          desc: 'Le meilleur compromis : <b>60 % moyenne de saison, 40 % forme</b> sur les 5 derniers matchs.',
+          val: x => 0.6 * x.s + 0.4 * x.m5, minG: 3 },
+  safe: { emoji: '🛡️', label: 'Sécurité', metric: 'Plancher',
+          desc: 'Pour ne pas rater son coup : <b>4 matchs sur 5</b>, il fait au moins ce score (P20).',
+          val: x => x.p20, minG: 3 },
+  boom: { emoji: '🚀', label: 'Ambition', metric: 'Plafond',
+          desc: 'Pour viser gros : <b>1 match sur 5</b>, il dépasse ce score (P80).',
+          val: x => x.p80, minG: 3 },
+  form: { emoji: '🔥', label: 'En forme', metric: 'Forme (5 m.)',
+          desc: 'Les plus chauds du moment : <b>moyenne sur leurs 5 derniers matchs</b> (au moins 5 matchs joués).',
+          val: x => x.m5, minG: 5 }
+};
+
+function fr(v, d = 1) { return Number(v).toFixed(d).replace('.', ','); }
+function escHtml(s) {
+  return String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+}
+
 function renderGalerie() {
   const gal = document.getElementById('gal');
-  const galStyles = document.getElementById('gal-styles');
   const galn = document.getElementById('galn');
-  gal.innerHTML = ''; galStyles.innerHTML = '';
-  
   const hideInact = document.getElementById('hide-inactive').checked;
-  const elig = ALL0.filter(x => x.g >= 3 && (!hideInact || x.isActive) && getDispoStatus(x.j, currentProfil).ok);
-  
-  if (!elig.length) {
-    galn.textContent = "Aucun joueur disponible ne correspond aux critères pour ce profil.";
+  const mode = PICK_MODES[pickMode] || PICK_MODES.eq;
+
+  const elig = ALL0.filter(x => x.g >= 3 && x.mn >= 15 && (!hideInact || x.isActive) && getDispoStatus(x.j, currentProfil).ok);
+  const qualite = hideInact ? 'actifs' : 'éligibles';
+  galn.innerHTML = currentProfil === 'all'
+    ? `${elig.length} joueurs ${qualite} (≥ 3 matchs, ≥ 15 min). <b>Sélectionnez un profil</b> en haut pour ne voir que les picks réellement disponibles pour lui (règle des 30 jours).`
+    : `${elig.length} joueurs disponibles pour <b>${escHtml(currentProfil)}</b> (pas pris depuis 30 jours, ≥ 3 matchs, ≥ 15 min).`;
+
+  const pool = elig.filter(x => x.s >= 20 && x.g >= mode.minG);
+  const top = [...pool].sort((a, b) => mode.val(b) - mode.val(a) || b.s - a.s).slice(0, 8);
+
+  const seg = `<div class="seg" role="tablist">` + Object.entries(PICK_MODES).map(([k, m]) =>
+    `<button type="button" data-mode="${k}" class="${k === pickMode ? 'on' : ''}">${m.emoji} ${m.label}</button>`).join('') + `</div>`;
+  const desc = `<p class="dec-desc">${mode.desc}</p>`;
+
+  if (!top.length) {
+    gal.innerHTML = seg + desc + `<div class="dec-empty">Aucun joueur ne remplit les critères pour ce profil.</div>`;
     return;
   }
 
-  const styles = [
-    { titre: "Réguliers", desc: "Les meilleures moyennes de score TTFL sur la saison.", tri: x => -x.s, cond: x => x.s >= 15 },
-    { titre: "Explosifs", desc: "Les plus gros plafonds de score (80% de leurs matchs sont en dessous).", tri: x => -x.p80, cond: x => x.s >= 15 },
-    { titre: "Valeurs sûres", desc: "Le meilleur ratio moyenne / écart-type : peu de variations, de la constance.", tri: x => (x.sd / Math.max(1, x.s)), cond: x => x.s >= 20 },
-    { titre: "Bon marché (min)", desc: "Le meilleur rendement par minute jouée (Score TTFL / Min).", tri: x => -x.tpm, cond: x => x.mn >= 15 && x.s >= 12 },
-    { titre: "Forme récente", desc: "La meilleure moyenne de score sur leurs 5 derniers matchs.", tri: x => -x.m5, cond: x => x.s >= 15 },
-    { titre: "Volumes rebonds", desc: "Les joueurs qui captent le plus de rebonds en moyenne.", tri: x => -x.rb, cond: x => x.s >= 15 }
-  ];
-  
-  styles.forEach(st => {
-    const pool = elig.filter(st.cond);
-    const top = [...pool].sort((a,b) => st.tri(a) - st.tri(b)).slice(0, 5);
-    const card = document.createElement('div');
-    card.className = 'card';
-    card.innerHTML = `<h3>${st.titre}</h3><p class="n">${st.desc}</p>` +
-      top.map((p, idx) =>
-        `<div class="r2"><span>${idx+1}. <span class="dot" style="background:var(--${'P'+(idx%6)})"></span>${p.j} <span class="lk">(${p.t})</span></span><span>${st.titre.includes('min') ? p.tpm.toFixed(2) : (st.titre.includes('sûres') ? (p.sd/Math.max(1,p.s)).toFixed(2) : p.s.toFixed(1))}</span></div>`
-      ).join('');
-    gal.appendChild(card);
-  });
-  galn.textContent = `Basé sur ${elig.length} joueurs disponibles et actifs (≥ 3 matchs, pas de blessure récente).`;
+  const lo = Math.min(0, Math.floor(Math.min(...top.map(x => Math.min(x.p20, x.m5))) / 5) * 5);
+  const hi = Math.ceil(Math.max(...top.map(x => Math.max(x.p80, x.m5))) / 5) * 5;
+  const pct = v => Math.max(0, Math.min(100, (v - lo) / (hi - lo) * 100));
 
-  const catDefs = [
-    { id:'Scoreurs', emoji:'🎯', desc:'Leur score vient des points et des tirs réussis. Gros plafond, mais lourds malus les soirs sans adresse.', tri: x=>x.sum_sc },
-    { id:'Playmakers', emoji:'🎩', desc:'Leur score vient des passes décisives et des interceptions, contre-balancées par les balles perdues.', tri: x=>x.sum_pm },
-    { id:'Rebondeurs', emoji:'🧱', desc:'Leur score vient des rebonds et des contres, avec un scoring plus modeste.', tri: x=>x.sum_rb },
-    { id:'Superscoreurs', emoji:'⭐', desc:'Ils mélangent au moins deux sources : les profils les plus complets.', tri: x=>x.s }
-  ];
+  const head = `<div class="dr dh"><span class="c-rk"></span><span class="c-id">Joueur</span><span class="c-bar">Fourchette de score</span>` +
+    `<span class="c-sea r">Saison</span><span class="c-trd r">Tendance</span><span class="c-main">${mode.metric}</span></div>`;
 
-  catDefs.forEach(cat => {
-    const top = [...elig].sort((a,b) => cat.tri(b) - cat.tri(a)).slice(0, 4);
-    if (!top.length) return;
-    const best = top[0];
-    const others = top.slice(1).map(x=>`${x.j} (${x.s.toFixed(1)})`).join(' · ');
+  const rows = top.map((x, i) => {
+    const d = +(x.m5 - x.s).toFixed(1);
+    const cls = d >= 2 ? 't-up' : d <= -2 ? 't-dn' : 't-eq';
+    const arrow = d >= 2 ? '▲' : d <= -2 ? '▼' : '►';
+    const trend = `${arrow} ${d > 0 ? '+' : ''}${fr(d)}`;
+    const tip = `${x.j} (${x.t}, ${x.p})\n` +
+      `Saison ${fr(x.s)} · σ ${fr(x.sd)} · Forme 5 matchs ${fr(x.m5)}\n` +
+      `P20 ${fr(x.p20, 0)} · médiane ${fr(x.p50, 0)} · P80 ${fr(x.p80, 0)}\n` +
+      `${x.u25} % des matchs ≥ 25 · ${x.u35} % ≥ 35 · ${fr(x.mn, 0)} min/match`;
+    return `<div class="dr${i === 0 ? ' top' : ''}" data-j="${escHtml(x.j)}" title="${escHtml(tip)}">` +
+      `<span class="c-rk"><span class="rk">${i + 1}</span></span>` +
+      `<div class="c-id"><div class="dr-name">${escHtml(x.j)}</div>` +
+        `<div class="dr-sub">${escHtml(x.t)} · ${escHtml(x.p)} · ${fr(x.mn, 0)} min<span class="sub-trd ${cls}"> · ${trend}</span></div></div>` +
+      `<div class="c-bar"><div class="rb">` +
+        `<i class="fill" style="left:${pct(x.p20)}%;width:${Math.max(1, pct(x.p80) - pct(x.p20))}%"></i>` +
+        `<i class="med" style="left:${pct(x.p50)}%"></i>` +
+        `<i class="frm" style="left:${pct(x.m5)}%"></i></div></div>` +
+      `<span class="c-sea r num">${fr(x.s)}</span>` +
+      `<span class="c-trd r num ${cls}">${trend}</span>` +
+      `<span class="c-main">${fr(mode.val(x))}</span></div>`;
+  }).join('');
 
-    const html = `
-      <div class="card g-card">
-        <h3>${cat.emoji} ${cat.id}</h3>
-        <div class="g-desc">${cat.desc}</div>
-        <div class="g-name">
-          <span>${best.j}</span>
-          <span style="color:var(--tx)">${best.s.toFixed(1).replace('.', ',')}</span>
-        </div>
-        <div class="g-sub">${best.t} · ${best.p} · ${best.g} matchs</div>
-        <div class="g-stats">
-          Saison ${best.s.toFixed(1)} · σ ${best.sd.toFixed(1)} · ${best.u25} % ≥ 25 · ${best.u35} % ≥ 35<br>
-          P20–P80 : ${best.p20.toFixed(1)}–${best.p80.toFixed(1)} · ${best.tpm.toFixed(2)} TTFL/min · ${best.pct_hors} % hors scoring
-        </div>
-        <div class="g-bar">
-          <i style="width:${best.pct_sc}%; background:var(--cs)"></i>
-          <i style="width:${best.pct_pm}%; background:var(--cp)"></i>
-          <i style="width:${best.pct_rb}%; background:var(--cr)"></i>
-        </div>
-        <div class="g-legend">
-          <span>Scoring ${best.pct_sc}%</span>
-          <span>Passes/int. ${best.pct_pm}%</span>
-          <span>Rebonds/contres ${best.pct_rb}%</span>
-        </div>
-        <div class="g-next">Ensuite : ${others}</div>
-        <div class="g-sub" style="margin-top:4px;font-size:12px">${elig.length} joueurs dispos dans ce style · σ moyen : ${(elig.reduce((a,b)=>a+b.sd,0)/elig.length).toFixed(1)}</div>
-      </div>
-    `;
-    galStyles.insertAdjacentHTML('beforeend', html);
-  });
+  const leg = `<div class="dec-leg"><span><i class="lg-range"></i>60 % des matchs (P20 → P80)</span>` +
+    `<span><i class="lg-med"></i>médiane</span><span><i class="lg-dot"></i>forme sur 5 matchs</span>` +
+    `<span>Tendance = forme − moyenne de saison</span><span>Cliquez un joueur pour le retrouver dans le tableau</span></div>`;
+
+  gal.innerHTML = seg + desc + head + rows + leg;
 }
+
+document.getElementById('gal').addEventListener('click', e => {
+  const btn = e.target.closest('[data-mode]');
+  if (btn) { pickMode = btn.dataset.mode; renderGalerie(); return; }
+  const row = e.target.closest('.dr[data-j]');
+  if (row) {
+    const q = document.getElementById('q');
+    q.value = row.dataset.j;
+    q.dispatchEvent(new Event('input'));
+  }
+});
 
 function destroyChart(id) { if (charts[id]) { charts[id].destroy(); delete charts[id]; } }
 
@@ -1022,14 +1094,40 @@ const customLabelsPlugin = {
   }
 };
 
-function renderScatterChart(id, dataArr, xKey, yKey, xLabel, yLabel, q) {
+const cornerHintsPlugin = {
+  id: 'cornerHints',
+  afterDraw(chart, args, opts) {
+    if (!opts || !opts.items) return;
+    const { ctx, chartArea: { left, right, top, bottom } } = chart;
+    ctx.save();
+    ctx.font = '600 12px system-ui, sans-serif';
+    ctx.fillStyle = getCss('--mut');
+    // Si deux annotations d'un même côté (haut/bas) ne tiennent pas côte à côte, on garde celle de droite
+    const wide = right - left;
+    const items = opts.items.filter(h => {
+      if (!h.pos.includes('l')) return true;
+      const other = opts.items.find(o => o.pos.includes('r') && o.pos[0] === h.pos[0]);
+      return !other || ctx.measureText(h.text).width + ctx.measureText(other.text).width + 32 <= wide;
+    });
+    items.forEach(h => {
+      const isR = h.pos.includes('r'), isT = h.pos.includes('t');
+      ctx.textAlign = isR ? 'right' : 'left';
+      ctx.textBaseline = isT ? 'top' : 'bottom';
+      ctx.fillText(h.text, isR ? right - 8 : left + 8, isT ? top + 8 : bottom - 8);
+    });
+    ctx.restore();
+  }
+};
+
+/* opts : { minMin, xMin, xMax, yMin, yMax, zeroY, hints:[{pos:'tr'|'tl'|'br'|'bl', text}] } */
+function renderScatterChart(id, dataArr, xKey, yKey, xLabel, yLabel, q, opts = {}) {
   destroyChart(id);
-  
+
   const hideInact = document.getElementById('hide-inactive').checked;
-  const base = dataArr.filter(x => x.g >= 3 && (!hideInact || x.isActive));
-  
+  const base = dataArr.filter(x => x.g >= 3 && (!hideInact || x.isActive) && (!opts.minMin || x.mn >= opts.minMin));
+
   const dispo = [], indispo = [], match = [];
-  
+
   base.forEach(x => {
     const isDisp = getDispoStatus(x.j, currentProfil).ok;
     const obj = { x: x[xKey], y: x[yKey], j: x.j, t: x.t };
@@ -1048,26 +1146,42 @@ function renderScatterChart(id, dataArr, xKey, yKey, xLabel, yLabel, q) {
     { label: 'Recherche', data: match, backgroundColor: 'var(--P0)', borderColor: '#fff', borderWidth: 2, pointRadius: 8, pointHoverRadius: 10, z: 10 }
   ];
 
+  const axis = (label, min, max, zero) => {
+    const a = { title: { display: true, text: label }, grid: { color: getCss('--grid') } };
+    if (min !== undefined) a.min = min;
+    if (max !== undefined) a.max = max;
+    if (zero) a.grid = {
+      color: c => (c.tick && c.tick.value === 0) ? getCss('--mut') : getCss('--grid'),
+      lineWidth: c => (c.tick && c.tick.value === 0) ? 2 : 1
+    };
+    return a;
+  };
+  const f1 = v => (Math.round(v * 10) / 10).toString().replace('.', ',');
+
   charts[id] = new Chart(document.getElementById(id), {
     type: 'scatter',
     data: { datasets },
     options: {
       responsive: true, maintainAspectRatio: false,
       interaction: { mode: 'nearest', intersect: true },
-      scales: { 
-        x: { title: { display: true, text: xLabel }, grid: { color: getCss('--grid') } }, 
-        y: { title: { display: true, text: yLabel }, grid: { color: getCss('--grid') } } 
+      scales: {
+        x: axis(xLabel, opts.xMin, opts.xMax, false),
+        y: axis(yLabel, opts.yMin, opts.yMax, opts.zeroY)
       },
       plugins: {
         legend: { display: false },
+        cornerHints: { items: opts.hints || [] },
         zoom: { pan: { enabled: true, mode: 'xy' }, zoom: { wheel: { enabled: true }, pinch: { enabled: true }, mode: 'xy' } },
-        tooltip: { 
+        tooltip: {
           backgroundColor: 'rgba(30, 41, 59, 0.9)',
           titleFont: { size: 14, weight: 'bold' },
-          bodyFont: { size: 14 },
+          bodyFont: { size: 13 },
           padding: 12,
           cornerRadius: 8,
-          callbacks: { label: c => `${c.raw.j}: ${c.raw.y.toFixed(1)} (${getDispoStatus(c.raw.j, currentProfil).label})` } 
+          callbacks: {
+            title: items => items.length ? `${items[0].raw.j} (${items[0].raw.t})` : '',
+            label: c => [`${xLabel} : ${f1(c.raw.x)}`, `${yLabel} : ${f1(c.raw.y)}`, getDispoStatus(c.raw.j, currentProfil).label]
+          }
         }
       },
       onClick: (e, activeEls) => {
@@ -1081,7 +1195,63 @@ function renderScatterChart(id, dataArr, xKey, yKey, xLabel, yLabel, q) {
         }
       }
     },
-    plugins: [customLabelsPlugin]
+    plugins: [customLabelsPlugin, cornerHintsPlugin]
+  });
+}
+
+/* Fourchette P20 → P80 avec marqueurs médiane et forme */
+function renderRangeChart(pool) {
+  destroyChart('c7');
+  const marks = {
+    id: 'rangeMarks',
+    afterDatasetsDraw(chart) {
+      const meta = chart.getDatasetMeta(0), xs = chart.scales.x, ctx = chart.ctx;
+      ctx.save();
+      meta.data.forEach((bar, i) => {
+        const p = pool[i]; if (!p) return;
+        const h = bar.height || 14;
+        const xm = xs.getPixelForValue(p.p50);
+        ctx.strokeStyle = getCss('--tx'); ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.moveTo(xm, bar.y - h / 2 - 2); ctx.lineTo(xm, bar.y + h / 2 + 2); ctx.stroke();
+        const xf = xs.getPixelForValue(p.m5);
+        ctx.fillStyle = getCss('--P0'); ctx.strokeStyle = getCss('--card'); ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.arc(xf, bar.y, 5, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      });
+      ctx.restore();
+    }
+  };
+  charts.c7 = new Chart(document.getElementById('c7'), {
+    type: 'bar',
+    data: {
+      labels: pool.map(x => x.j),
+      datasets: [{ label: 'P20 → P80', data: pool.map(x => [x.p20, x.p80]),
+        backgroundColor: getCss('--P1') + '99', borderRadius: 6, borderSkipped: false, maxBarThickness: 18 }]
+    },
+    options: {
+      indexAxis: 'y', responsive: true, maintainAspectRatio: false,
+      scales: { x: { beginAtZero: true, grid: { color: getCss('--grid') }, title: { display: true, text: 'Score TTFL' } },
+                y: { grid: { display: false } } },
+      plugins: {
+        legend: { display: false },
+        tooltip: {
+          backgroundColor: 'rgba(30, 41, 59, 0.9)', padding: 12, cornerRadius: 8,
+          callbacks: {
+            title: items => items.length ? `${pool[items[0].dataIndex].j} (${pool[items[0].dataIndex].t})` : '',
+            label: c => { const p = pool[c.dataIndex]; return [
+              `Plancher P20 : ${fr(p.p20, 0)} · Plafond P80 : ${fr(p.p80, 0)}`,
+              `Médiane : ${fr(p.p50, 0)} · Moyenne saison : ${fr(p.s)}`,
+              `Forme (5 derniers) : ${fr(p.m5)}`]; }
+          }
+        }
+      },
+      onClick: (e, activeEls) => {
+        if (activeEls.length > 0) {
+          document.getElementById('q').value = pool[activeEls[0].index].j;
+          document.getElementById('q').dispatchEvent(new Event('input'));
+        }
+      }
+    },
+    plugins: [marks]
   });
 }
 
@@ -1235,32 +1405,18 @@ function renderCharts(filtre) {
 
   renderScatterChart('c6', ALL0, 'sd', 's', 'Écart-type', 'Moyenne', q);
   
-  destroyChart('c7');
-  const top20 = [...activePlayers].sort((a,b)=>b.s-a.s).slice(0,20);
-  charts.c7 = new Chart(document.getElementById('c7'), {
-    type:'bar',
-    data:{ labels: top20.map(x=>x.j), datasets:[
-        { label:'P20', data: top20.map(x=>x.p20), backgroundColor: getCss('--P3'), borderRadius: 4 },
-        { label:'P50', data: top20.map(x=>x.p50), backgroundColor: getCss('--P1'), borderRadius: 4 },
-        { label:'P80', data: top20.map(x=>x.p80), backgroundColor: getCss('--P0'), borderRadius: 4 }
-    ]},
-    options:{
-      indexAxis:'y', responsive:true, maintainAspectRatio:false, 
-      scales:{x:{beginAtZero:true, grid: { color: getCss('--grid') }}, y: { grid: { display: false } }},
-      plugins: { tooltip: { backgroundColor: 'rgba(30, 41, 59, 0.9)', padding: 12, cornerRadius: 8 } },
-      onClick: (e, activeEls) => {
-        if (activeEls.length > 0) {
-          const playerName = top20[activeEls[0].index].j;
-          document.getElementById('q').value = playerName;
-          document.getElementById('q').dispatchEvent(new Event('input'));
-        }
-      }
-    }
-  });
-  
-  renderScatterChart('c8', ALL0, 'u35', 's', '% matchs ≥ 35', 'Moyenne', q);
-  renderScatterChart('c9', ALL0, 'mn', 'tpm', 'Minutes moy.', 'Score / minute', q);
-  renderScatterChart('c10', ALL0, 'sd', 's', 'Écart-type', 'Moyenne', q);
+  // ----- Risque et rôle : joueurs actifs jouant au moins 15 min -----
+  const rangePool = ALL0.filter(x => x.g >= 3 && x.mn >= 15 && (!hideInact || x.isActive) && getDispoStatus(x.j, currentProfil).ok)
+                        .sort((a, b) => b.s - a.s).slice(0, 15);
+  renderRangeChart(rangePool);
+
+  renderScatterChart('c8', ALL0, 'u25', 'u35', '% de matchs ≥ 25', '% de matchs ≥ 35', q,
+    { minMin: 15, xMin: 0, xMax: 100, yMin: 0, yMax: 100,
+      hints: [{ pos: 'tr', text: 'Sûr et explosif' }, { pos: 'br', text: 'Sûr, plafond limité' }] });
+  renderScatterChart('c9', ALL0, 'mn', 'tpm', 'Minutes par match', 'Score par minute', q,
+    { minMin: 15, hints: [{ pos: 'tr', text: 'Gros rôle, gros rendement' }, { pos: 'tl', text: 'Remplaçant efficace' }] });
+  renderScatterChart('c10', ALL0, 's', 'fm', 'Moyenne de saison', 'Forme − moyenne', q,
+    { minMin: 15, zeroY: true, hints: [{ pos: 'tr', text: 'Solide et en forme' }, { pos: 'br', text: 'Solide mais en baisse' }] });
 }
 
 function getCss(varName) {
