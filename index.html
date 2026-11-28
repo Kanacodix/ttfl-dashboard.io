@@ -614,6 +614,22 @@ function parseMinutes(val) {
   return isNaN(num) ? 0 : num;
 }
 
+/* Une durée Excel (ex. 34:40) arrive parfois en fraction de jour : 1,4444.
+   Un jour où tous les joueurs à ≥ 10 pts ont ≤ 2,2 « minutes » est forcément dans ce cas : on convertit (× 24).
+   Sans effet sur un jour déjà en minutes (un vrai match dépasse toujours 2,2 min pour un joueur à ≥ 10 pts). */
+function corrigerMinutesBox(box) {
+  let nb = 0;
+  for (const rows of Object.values(box || {})) {
+    if (!rows || !rows.length) continue;
+    const probe = rows.filter(r => r.pts >= 10);
+    const ref = probe.length ? probe : rows;
+    if (ref.every(r => r.mn <= 2.2)) { rows.forEach(r => { r.mn = r.mn * 24; }); nb++; }
+  }
+  return nb;
+}
+
+function teamLbl(t) { return (t && t !== '?') ? t : '–'; }
+
 function ttflScore(b) {
   const fgm = +b.fgm||0, fga = +b.fga||0;
   const tpm = +b.tpm||0, tpa = +b.tpa||0;
@@ -678,6 +694,7 @@ async function chargerDonnees() {
       });
     }
 
+    const nbMinFix = corrigerMinutesBox(BOX);
     ALL0 = data.ALL0 || computeAggregates(BOX);
     ALL0.forEach(x => {
       if (typeof x.isActive !== 'boolean') x.isActive = true;
@@ -697,7 +714,7 @@ async function chargerDonnees() {
 
     const nProfils = Object.keys(SEED).length;
     const nBox = Object.keys(BOX).length;
-    stat.textContent = `✓ ${nProfils} profil(s), ${ALL0.length} joueur(s), ${nBox} jour(s), ${PL.length} pick(s). Date ref : ${maxDateStr}`;
+    stat.textContent = `✓ ${nProfils} profil(s), ${ALL0.length} joueur(s), ${nBox} jour(s), ${PL.length} pick(s). Date ref : ${maxDateStr}` + (nbMinFix ? ` · minutes corrigées (fraction de jour × 24) sur ${nbMinFix} jour(s)` : '');
     stat.classList.remove('er');
 
     renderAll();
@@ -740,7 +757,7 @@ function computeAggregates(box) {
       }
       
       byPlayer[key].games.push({ iso, ...b, j: rawName });
-      if (b.t) byPlayer[key].teams[b.t] = (byPlayer[key].teams[b.t] || 0) + 1;
+      if (b.t && b.t !== '?') byPlayer[key].teams[b.t] = (byPlayer[key].teams[b.t] || 0) + 1;
     }
   }
 
@@ -1034,14 +1051,14 @@ function renderGalerie() {
     const cls = d >= 2 ? 't-up' : d <= -2 ? 't-dn' : 't-eq';
     const arrow = d >= 2 ? '▲' : d <= -2 ? '▼' : '►';
     const trend = `${arrow} ${d > 0 ? '+' : ''}${fr(d)}`;
-    const tip = `${x.j} (${x.t}, ${x.p})\n` +
+    const tip = `${x.j} (${[teamLbl(x.t) === '–' ? '' : x.t, x.p].filter(Boolean).join(', ')})\n` +
       `Saison ${fr(x.s)} · σ ${fr(x.sd)} · Forme 5 matchs ${fr(x.m5)}\n` +
       `P20 ${fr(x.p20, 0)} · médiane ${fr(x.p50, 0)} · P80 ${fr(x.p80, 0)}\n` +
       `${x.u25} % des matchs ≥ 25 · ${x.u35} % ≥ 35 · ${fr(x.mn, 0)} min/match`;
     return `<div class="dr${i === 0 ? ' top' : ''}" data-j="${escHtml(x.j)}" title="${escHtml(tip)}">` +
       `<span class="c-rk"><span class="rk">${i + 1}</span></span>` +
       `<div class="c-id"><div class="dr-name">${escHtml(x.j)}</div>` +
-        `<div class="dr-sub">${escHtml(x.t)} · ${escHtml(x.p)} · ${fr(x.mn, 0)} min<span class="sub-trd ${cls}"> · ${trend}</span></div></div>` +
+        `<div class="dr-sub">${escHtml(teamLbl(x.t) === '–' ? '' : x.t + ' · ')}${escHtml(x.p)} · ${fr(x.mn, 0)} min<span class="sub-trd ${cls}"> · ${trend}</span></div></div>` +
       `<div class="c-bar"><div class="rb">` +
         `<i class="fill" style="left:${pct(x.p20)}%;width:${Math.max(1, pct(x.p80) - pct(x.p20))}%"></i>` +
         `<i class="med" style="left:${pct(x.p50)}%"></i>` +
@@ -1179,7 +1196,7 @@ function renderScatterChart(id, dataArr, xKey, yKey, xLabel, yLabel, q, opts = {
           padding: 12,
           cornerRadius: 8,
           callbacks: {
-            title: items => items.length ? `${items[0].raw.j} (${items[0].raw.t})` : '',
+            title: items => items.length ? items[0].raw.j + (teamLbl(items[0].raw.t) === '–' ? '' : ` (${items[0].raw.t})`) : '',
             label: c => [`${xLabel} : ${f1(c.raw.x)}`, `${yLabel} : ${f1(c.raw.y)}`, getDispoStatus(c.raw.j, currentProfil).label]
           }
         }
@@ -1236,7 +1253,7 @@ function renderRangeChart(pool) {
         tooltip: {
           backgroundColor: 'rgba(30, 41, 59, 0.9)', padding: 12, cornerRadius: 8,
           callbacks: {
-            title: items => items.length ? `${pool[items[0].dataIndex].j} (${pool[items[0].dataIndex].t})` : '',
+            title: items => items.length ? pool[items[0].dataIndex].j + (teamLbl(pool[items[0].dataIndex].t) === '–' ? '' : ` (${pool[items[0].dataIndex].t})`) : '',
             label: c => { const p = pool[c.dataIndex]; return [
               `Plancher P20 : ${fr(p.p20, 0)} · Plafond P80 : ${fr(p.p80, 0)}`,
               `Médiane : ${fr(p.p50, 0)} · Moyenne saison : ${fr(p.s)}`,
@@ -1488,7 +1505,7 @@ function renderPlayersTable() {
         return `
         <tr style="${status.ok ? '' : 'opacity:0.6'}">
           <td><span class="${status.ok ? 'badge-dispo' : 'badge-indispo'}">${status.label}</span></td>
-          <td>${p.j}</td><td>${p.t}</td><td>${p.p}</td>
+          <td>${p.j}</td><td>${teamLbl(p.t)}</td><td>${p.p}</td>
           <td class="r">${p.g}</td><td class="r">${p.mn}</td>
           <td class="r"><b>${p.s}</b></td><td class="r">${p.m5}</td>
           <td class="r">${p.sd}</td>
@@ -1518,7 +1535,7 @@ function renderPlayersTable() {
         return `
         <tr style="${status.ok ? '' : 'opacity:0.6'}">
           <td><span class="${status.ok ? 'badge-dispo' : 'badge-indispo'}">${status.label}</span></td>
-          <td>${p.j}</td><td>${p.t}</td><td>${p.p}</td>
+          <td>${p.j}</td><td>${teamLbl(p.t)}</td><td>${p.p}</td>
           <td class="r">${p.g}</td><td class="r">${p.mn}</td>
           <td class="r"><b>${p.avgPts}</b></td><td class="r">${p.avgReb}</td>
           <td class="r">${p.avgAst}</td><td class="r">${p.avgStl}</td>
@@ -1547,7 +1564,7 @@ function renderPlayersTable() {
         return `
         <tr style="${status.ok ? '' : 'opacity:0.6'}">
           <td><span class="${status.ok ? 'badge-dispo' : 'badge-indispo'}">${status.label}</span></td>
-          <td>${p.j}</td><td>${p.t}</td><td>${p.p}</td>
+          <td>${p.j}</td><td>${teamLbl(p.t)}</td><td>${p.p}</td>
           <td class="r">${p.s}</td><td class="r">${p.p20}</td>
           <td class="r">${p.p50}</td><td class="r">${p.p80}</td>
           <td class="r">${p.u35}%</td><td class="r">${p.sd}</td>
@@ -1776,6 +1793,14 @@ function lireFichierBox(file) {
   }
 }
 
+/* Durée Excel : on lit le texte affiché ("34:40") quand la cellule est au format heure, sinon la valeur brute */
+function lireMinutesCellule(sheet, range, i, col, row) {
+  if (col < 0) return undefined;
+  const cell = sheet[XLSX.utils.encode_cell({ r: range.s.r + i, c: range.s.c + col })];
+  if (cell && typeof cell.v === 'number' && typeof cell.w === 'string' && cell.w.includes(':')) return cell.w;
+  return row[col];
+}
+
 function parserExcel(workbook) {
   let isMultiSheetByDate = false;
   workbook.SheetNames.forEach(s => {
@@ -1790,6 +1815,7 @@ function parserExcel(workbook) {
 
       const sheet = workbook.Sheets[sheetName];
       const rows = XLSX.utils.sheet_to_json(sheet, {header: 1});
+      const range = sheet['!ref'] ? XLSX.utils.decode_range(sheet['!ref']) : { s: { r: 0, c: 0 } };
       
       let headerIdx = -1;
       for (let i=0; i<Math.min(6, rows.length); i++) {
@@ -1826,7 +1852,7 @@ function parserExcel(workbook) {
 
         allRows.push({
           iso: iso, j: pName, t: "?", opp: "",
-          mn: parseMinutes(r[idx.mn]), 
+          mn: parseMinutes(lireMinutesCellule(sheet, range, i, idx.mn, r)), 
           fgm: +(r[idx.fgm]) || 0, fga: +(r[idx.fga]) || 0,
           tpm: +(r[idx.tpm]) || 0, tpa: +(r[idx.tpa]) || 0, 
           ftm: +(r[idx.ftm]) || 0, fta: +(r[idx.fta]) || 0,
@@ -1884,6 +1910,7 @@ function parserBox(txt) {
 
 document.getElementById('bgo').onclick = () => {
   if (!window._boxBuffer) return;
+  corrigerMinutesBox(window._boxBuffer);
   Object.assign(BOX, window._boxBuffer);
   ALL0 = computeAggregates(BOX);
   
